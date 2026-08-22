@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Casa Digital</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+
+    html {
+      scroll-behavior: smooth;
+    }
+    .card {
+      transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    }
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 1rem 3rem rgba(0,0,0,.15) !important;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #0d6efd 0%, #0b5ed7 100%);
+      border: none;
+      transition: transform 0.2s ease;
+    }
+    .btn-primary:hover {
+      transform: scale(1.03);
+      background: linear-gradient(135deg, #0b5ed7 0%, #0a58ca 100%);
+    }
+    .img-hero {
+      transition: transform 0.4s ease;
+      transform: rotate(-1deg);
+    }
+    .img-hero:hover {
+      transform: rotate(0deg) scale(1.02);
+    }
+    .mensaje-exito {
+      display: none; 
+      opacity: 0;
+      transition: opacity 0.5s ease-in;
+    }
+    #alertaExito:target {
+      display: block;
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+  <!-- HEADER y NAVBAR -->
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="#">LA CASA DIGITAL</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+            <li class="nav-item"><a class="nav-link" href="#servicios">Servicios</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+            <li class="nav-item"><a class="nav-link btn btn-outline-light btn-sm ms-lg-3 mt-2 mt-lg-0 fw-bold" href="#contacto">🛒 Cotizar</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!--(Inicio) -->
+    <section id="inicio" class="py-5 bg-light">
+      <div class="container py-4">
+        <div class="row align-items-center">
+          
+          <div class="col-lg-6 mb-5 mb-lg-0">
+            <!--Etiqueta de Garantia-->
+            <span class="badge bg-success rounded-pill mb-3 px-3 py-2 text-uppercase shadow-sm fw-bold">
+              🛡️ 1 Año de Garantia en todos los equipos
+            </span>
+            <h1 class="display-4 fw-bold text-dark mb-3">
+              EL SMARTPHONE <span class="text-primary">PERFECTO</span> TE ESPERA
+            </h1>
+            <p class="lead text-secondary mb-4">
+              Venta de celulares, accesorios originales, servicio tecnico y compramos tu equipo antiguo como parte de pago al instante.
+            </p>
+            <div class="d-flex flex-wrap gap-3 mb-4">
+              <!-- Boton de catalogo-->
+              <button class="btn btn-primary btn-lg px-4 shadow-sm fw-bold" data-bs-toggle="modal" data-bs-target="#modalCatalogo">Ver catálogo</button>
+              <a href="#contacto" class="btn btn-outline-dark btn-lg px-4 fw-bold">Contactar</a>
+            </div>
+            <div class="pt-3 border-top d-flex align-items-center gap-4">
+              <span class="small text-muted fw-bold">✅ Envios a todo el pais</span>
+              <span class="small text-muted fw-bold">✅ Soporte Tecnico</span>
+            </div>
+          </div>
+          
+          <div class="col-lg-6 text-center">
+            <img src="https://imgmedia.larepublica.pe/1000x590/larepublica/original/2024/08/14/66bd6a081a9bae6f203e39bc.webp" class="img-fluid rounded-4 shadow-lg border border-4 border-white img-hero" alt="Smartphones Premium">
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!--SERVICIOS -->
+
+    <section id="servicios" class="py-5">
+      <div class="container">
+        <h2 class="text-center fw-bold mb-5">Nuestros Servicios</h2>
+        <div class="row g-4">
+          
+          <div class="col-md-6 col-lg-3">
+            <div class="card h-100 shadow-sm border-0" style="cursor: pointer;" data-bs-toggle="modal" data-bs-target="#modalCatalogo">
+              <div class="card-body text-center p-4">
+                <h5 class="card-title fw-bold text-primary mb-3">📱 Celulares</h5>
+                <p class="card-text text-muted small">Explora nuestro catalogo por marcas y modelos disponibles.</p>
+                <button class="btn btn-outline-primary btn-sm mt-2 fw-bold">Ver Catalogo</button>
+              </div>
+            </div>
+          </div>
+     
+          <div class="col-md-6 col-lg-3">
+            <div class="card h-100 shadow-sm border-0" style="cursor: pointer;" data-bs-toggle="modal" data-bs-target="#modalCatalogo">
+              <div class="card-body text-center p-4">
+                <h5 class="card-title fw-bold text-primary mb-3">🎧 Accesorios</h5>
+                <p class="card-text text-muted small">Fundas antishock, protectores, audifonos y Power Banks.</p>
+                <button class="btn btn-outline-primary btn-sm mt-2 fw-bold">Ver Accesorios</button>
+              </div>
+            </div>
+          </div>
+     
+          <div class="col-md-6 col-lg-3">
+            <div class="card h-100 shadow-sm border-0">
+              <div class="card-body text-center p-4">
+                <h5 class="card-title fw-bold text-primary mb-3">🔄 Trade-In</h5>
+                <p class="card-text text-muted small">Evaluamos y cotizamos tu celular antiguo como parte de pago.</p>
+                <a href="#contacto" class="btn btn-outline-primary btn-sm mt-2 fw-bold">Cotizar ahora</a>
+              </div>
+            </div>
+          </div>
+     
+           <div class="col-md-6 col-lg-3">
+            <div class="card h-100 shadow-sm border-0">
+              <div class="card-body text-center p-4">
+                <h5 class="card-title fw-bold text-primary mb-3">🔧 Soporte</h5>
+                <p class="card-text text-muted small">Reparacion de pantallas, baterias y problemas de software.</p>
+                <a href="#contacto" class="btn btn-outline-primary btn-sm mt-2 fw-bold">Agendar cita</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- FORMULARIO -->
+
+    <section id="contacto" class="bg-light py-5">
+      <div class="container py-4">
+        <div class="row justify-content-center">
+          <div class="col-lg-8 bg-white p-5 rounded-4 shadow-sm border-top border-primary border-4">
+            <h2 class="text-center fw-bold mb-2">Formulario de Contacto</h2>
+            <p class="text-center text-muted mb-4">Completa tus datos y nos comunicaremos contigo.</p>
+            
+            <!-- ALERTA-->
+            <div id="alertaExito" class="mensaje-exito alert alert-success shadow-sm border-0 mb-4 text-center">
+              <h4 class="alert-heading fw-bold mb-1">✅ ¡Solicitud Enviada con exito!</h4>
+              <p class="mb-0 small">Hemos recibido tus datos correctamente. Te contactaremos muy pronto.</p>
+            </div>
+
+            <form action="#alertaExito">
+          
+              <!-- 1. Datos-->
+              <fieldset class="mb-4">
+                <legend class="fs-5 fw-bold text-primary border-bottom pb-2 mb-3">1. Datos Personales</legend>
+                <div class="row g-3">
+                  <div class="col-md-7">
+                    <label for="nombre" class="form-label fw-semibold small">Nombre Completo</label>
+                    <input type="text" class="form-control bg-light" id="nombre" placeholder="Ej: Rico MacPato" required pattern="[a-zA-ZÀ-ÿ\s]{3,}" title="Solo letras, minimo 3 caracteres">
+                  </div>
+                  <div class="col-md-5">
+                    <label for="dni" class="form-label fw-semibold small">DNI</label>
+                    <input type="text" class="form-control bg-light" id="dni" placeholder="8 digitos" required pattern="[0-9]{8}" title="Debe contener exactamente 8 numeros">
+                  </div>
+                  <div class="col-md-12">
+                    <label for="correo" class="form-label fw-semibold small">Correo Electronico</label>
+                    <input type="email" class="form-control bg-light" id="correo" placeholder="nombre@correo.com" required>
+                  </div>
+                </div>
+              </fieldset>
+
+              <!-- 2.Requerimiento -->
+              <fieldset class="mb-4">
+                <legend class="fs-5 fw-bold text-primary border-bottom pb-2 mb-3">2. Detalles de tu Solicitud</legend>
+                <div class="row g-3">
+                  
+                  <div class="col-md-12">
+                    <label for="motivo" class="form-label fw-semibold small">Motivo de la consulta</label>
+                    <select class="form-select bg-light" id="motivo" required>
+                      <option value="" selected disabled>Selecciona el tipo de servicio...</option>
+                      <option value="comprar">🛒 Comprar un equipo o accesorio</option>
+                      <option value="parte_pago">🔄 Trade-In: Dar equipo en parte de pago</option>
+                      <option value="servicio_tecnico">🔧 Servicio Tecnico / Reparacion</option>
+                    </select>
+                  </div>
+
+                  <div class="col-md-12">
+                    <div class="p-3 bg-white border rounded-3 shadow-sm">
+                      <p class="small fw-bold text-secondary mb-2">📱 Area exclusiva para Trade-In / Reparacion:</p>
+                      <div class="row g-2">
+                        <div class="col-sm-6">
+                          <input type="text" class="form-control form-control-sm bg-light" placeholder="Marca y Modelo (Opcional)">
+                        </div>
+                        <div class="col-sm-6">
+                          <input type="file" class="form-control form-control-sm bg-light" accept="image/*">
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-md-12">
+                    <label for="mensaje" class="form-label fw-semibold small">Mensaje Adicional</label>
+                    <textarea class="form-control bg-light" id="mensaje" rows="3" placeholder="Escribe el equipo o accesorio que deseas..." required></textarea>
+                  </div>
+
+                  <!--Contacto -->
+                  <div class="col-md-12 mt-3">
+                    <div class="p-3 bg-light border rounded-3">
+                      <label class="form-label fw-semibold d-block mb-2 small">Preferencia de contacto:</label>
+                      <div class="row align-items-center g-2">
+                        <div class="col-md-5">
+                          <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="contactoPref" id="prefCorreo" required>
+                            <label class="form-check-label small" for="prefCorreo">Correo</label>
+                          </div>
+                          <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="contactoPref" id="prefWhatsapp" required>
+                            <label class="form-check-label small" for="prefWhatsapp">WhatsApp</label>
+                          </div>
+                        </div>
+                        <div class="col-md-7">
+                          <div class="input-group input-group-sm">
+                            <span class="input-group-text bg-white fw-bold">📱 N°</span>
+                            <input type="tel" class="form-control bg-white" placeholder="Ej: 987654321" pattern="9[0-9]{8}" title="9 dígitos empezando con 9" required>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </fieldset>
+
+              <!-- Terminos -->
+              <div class="form-check mb-4">
+                <input class="form-check-input" type="checkbox" id="terminos" required>
+                <label class="form-check-label text-muted small" for="terminos">
+                  Confirmo que los datos ingresados son correctos y acepto las politicas.
+                </label>
+              </div>
+              
+              <!-- Boton-->
+              <button type="submit" class="btn btn-primary w-100 btn-lg fw-bold shadow-sm">ENVIAR SOLICITUD</button>
+            </form>
+
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!--FOOTER-->
+  <footer class="bg-dark text-white py-5 mt-auto border-top border-primary border-4">
+    <div class="container">
+      <div class="row g-4">
+        
+        <div class="col-md-4">
+          <h5 class="fw-bold text-primary mb-3">LA CASA DIGITAL</h5>
+          <p class="small text-light text-opacity-75">
+            Tu destino confiable para la compra, venta y reparacion de dispositivos moviles. Tecnologia de vanguardia a tu alcance.
+          </p>
+        </div>
+
+        <div class="col-md-4">
+          <h5 class="fw-bold mb-3">Navegacion</h5>
+          <ul class="list-unstyled small">
+            <li class="mb-2"><a href="#inicio" class="text-light text-opacity-75 text-decoration-none">🏠 Volver al Inicio</a></li>
+            <li class="mb-2"><a href="#servicios" class="text-light text-opacity-75 text-decoration-none">📱 Catalogo</a></li>
+            <li class="mb-2"><a href="#contacto" class="text-light text-opacity-75 text-decoration-none">✉️ Contacto</a></li>
+          </ul>
+        </div>
+
+        <div class="col-md-4">
+          <h5 class="fw-bold mb-3">Sobre el Proyecto</h5>
+          <ul class="list-unstyled small text-light text-opacity-75">
+            <li class="mb-2">📚 <strong>Curso:</strong> Aplicaciones Web</li>
+            <li class="mb-2">👨‍💻 <strong>Desarrollador:</strong> Karles Marcatoma C.</li>
+            <li class="mb-2">📍 <strong>Ubicacion:</strong> Lima, Peru</li>
+            <li class="mb-2">📝 <strong>Tienda:</strong>Online</li>
+          </ul>
+        </div>
+
+      </div>
+      
+      <hr class="border-secondary mt-4 mb-3">
+      
+      <div class="text-center small text-light text-opacity-50">
+        &copy; 2026 La Casa Digital. Todos los derechos reservados.
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL-->
+  <div class="modal fade" id="modalCatalogo" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header bg-dark text-white">
+          <h5 class="modal-title fw-bold">📱 Catalogo y Accesorios</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          
+          <!-- Pestañas -->
+          <ul class="nav nav-tabs" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active fw-bold text-dark" data-bs-toggle="tab" data-bs-target="#honor" type="button" role="tab">Honor</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link text-secondary fw-bold" data-bs-toggle="tab" data-bs-target="#samsung" type="button" role="tab">Samsung</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link text-secondary fw-bold" data-bs-toggle="tab" data-bs-target="#apple" type="button" role="tab">Apple</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link text-primary fw-bold" data-bs-toggle="tab" data-bs-target="#accesorios" type="button" role="tab">🎧 Accesorios</button>
+            </li>
+          </ul>
+
+          <div class="tab-content mt-4">
+            
+            <!-- HONOR -->
+            <div class="tab-pane fade show active" id="honor" role="tabpanel">
+              <div class="list-group">
+                <a href="#contacto" class="list-group-item list-group-item-action d-flex justify-content-between" data-bs-dismiss="modal">
+                  <span>Honor Magic 6 Pro <span class="badge bg-primary ms-2">Gama Alta</span></span>
+                  <span class="fw-bold text-success">S/ 4,299</span>
+                </a>
+                <a href="#contacto" class="list-group-item list-group-item-action d-flex justify-content-between" data-bs-dismiss="modal">
+                  <span>Honor 90 <span class="badge bg-info text-dark ms-2">Gama Media Alta</span></span>
+                  <span class="fw-bold text-success">S/ 1,899</span>
+                </a>
+                <a href="#contacto" class="list-group-item list-group-item-action d-flex justify-content-between" data-bs-dismiss="modal">
+                  <span>Honor X9b <span class="badge bg-secondary ms-2">Gama Media</span></span>
+                  <span class="fw-bold text-success">S/ 1,399</span>
+                </a>
+                <a href="#contacto" class="list-group-item list-group-item-action d-flex justify-content-between" data-bs-dismiss="modal">
+                  <span>Honor X8a <span class="badge bg-secondary ms-2">Gama Media</span></span>
+                  <span class="fw-bold text-success">S/ 999</span>
+                </a>
+                <a href="#contacto" class="list-group-item list-group-item-action d-flex justify-content-between" data-bs-dismiss="modal">
+                  <span>Honor X7b <span class="badge bg-dark ms-2">Gama Baja</span></span>
+                  <span class="fw-bold text-success">S/ 699</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- SAMSUNG -->
+            <div class="tab-pane fade" id="samsung" role="tabpanel">
+              <div class="list-group">
+                <a href="#contacto" class="list-group-item list-group-item-action d-flex justify-content-between" data-bs-dismiss="modal">
+                  <span>Galaxy S24 Ultra <span class="badge bg-warning text-dark ms-2">Gama Alta Premium</span></span>
+                  <span class="fw-bold text-success">S/ 4,899</span>
+                </a>
+                <a href="#contacto" class="list-group-item list-group-item-action d-flex justify-content-between" data-bs-dismiss="modal">
+                  <span>Galaxy S23 FE <span class="badge bg-primary ms-2">Gama Alta</span></span>
+                  <span class="fw-bold text-success">S/ 2,499</span>
+                </a>
+                <a href="#contacto" class="list-group-item list-group-item-action d-flex justify-content-between" data-bs-dismiss="modal">
+                  <span>Galaxy A55 5G <span class="badge bg-info text-dark ms-2">Gama Media Alta</span></span>
+                  <span class="fw-bold text-success">S/ 1,699</span>
+                </a>
+                <a href="#contacto" class="list-group-item list-group-item-action d-flex justify-content-between" data-bs-dismiss="modal">
+                  <span>Galaxy A35 <span class="badge bg-secondary ms-2">Gama Media</span></span>
+                  <span class="fw-bold text-success">S/ 1,299</span>
+                </a>
+                <a href="#contacto" class="list-group-item list-group-item-action d-flex justify-content-between" data-bs-dismiss="modal">
+                  <span>Galaxy A15 <span class="badge bg-dark ms-2">Gama Baja</span></span>
+                  <span class="fw-bold text-success">S/ 749</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- APPLE -->
+            <div class="tab-pane fade" id="apple" role="tabpanel">
+              <div class="list-group">
+                <a href="#contacto" class="list-group-item list-group-item-action d-flex justify-content-between" data-bs-dismiss="modal">
+                  <span>iPhone 15 Pro Max <span class="badge bg-warning text-dark ms-2">Gama Alta Premium</span></span>
+                  <span class="fw-bold text-success">S/ 5,899</span>
+                </a>
+                <a href="#contacto" class="list-group-item list-group-item-action d-flex justify-content-between" data-bs-dismiss="modal">
+                  <span>iPhone 15 (128GB) <span class="badge bg-primary ms-2">Gama Alta</span></span>
+                  <span class="fw-bold text-success">S/ 4,199</span>
+                </a>
+                <a href="#contacto" class="list-group-item list-group-item-action d-flex justify-content-between" data-bs-dismiss="modal">
+                  <span>iPhone 14 (128GB) <span class="badge bg-info text-dark ms-2">Gama Media Alta</span></span>
+                  <span class="fw-bold text-success">S/ 3,299</span>
+                </a>
+                <a href="#contacto" class="list-group-item list-group-item-action d-flex justify-content-between" data-bs-dismiss="modal">
+                  <span>iPhone 13 (128GB) <span class="badge bg-secondary ms-2">Gama Media</span></span>
+                  <span class="fw-bold text-success">S/ 2,899</span>
+                </a>
+                <a href="#contacto" class="list-group-item list-group-item-action d-flex justify-content-between" data-bs-dismiss="modal">
+                  <span>iPhone SE 2022 <span class="badge bg-dark ms-2">Gama Baja</span></span>
+                  <span class="fw-bold text-success">S/ 1,999</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- ACCESORIOS -->
+            <div class="tab-pane fade" id="accesorios" role="tabpanel">
+              <div class="list-group">
+                <a href="#contacto" class="list-group-item list-group-item-action d-flex justify-content-between" data-bs-dismiss="modal">
+                  <span>🎧 Apple AirPods Pro 2 / Galaxy Buds 2</span>
+                  <span class="fw-bold text-success">Desde S/ 499</span>
+                </a>
+                <a href="#contacto" class="list-group-item list-group-item-action d-flex justify-content-between" data-bs-dismiss="modal">
+                  <span>🔌 Cargador Carga Rápida (25W - 45W)</span>
+                  <span class="fw-bold text-success">S/ 89</span>
+                </a>
+                <a href="#contacto" class="list-group-item list-group-item-action d-flex justify-content-between" data-bs-dismiss="modal">
+                  <span>🔋 Power Bank 20,000 mAh Carga Rápida</span>
+                  <span class="fw-bold text-success">S/ 120</span>
+                </a>
+                <a href="#contacto" class="list-group-item list-group-item-action d-flex justify-content-between" data-bs-dismiss="modal">
+                  <span>🛡️ Funda Antishock Premium (Todas las marcas)</span>
+                  <span class="fw-bold text-success">S/ 45</span>
+                </a>
+                <a href="#contacto" class="list-group-item list-group-item-action d-flex justify-content-between" data-bs-dismiss="modal">
+                  <span>📱 Mica de Vidrio Templado con Privacidad</span>
+                  <span class="fw-bold text-success">S/ 35</span>
+                </a>
+              </div>
+            </div>
+
+          </div>
+          <p class="text-muted small mt-4 text-center">* Haz clic en cualquier producto para cotizarlo en nuestro formulario.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts de Bootstrap -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
